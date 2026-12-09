@@ -109,6 +109,14 @@ class Database {
         }
     }
 
+    fun deleteJournal(owner: String, id: String) = source.connection.use { c ->
+        c.prepareStatement("DELETE FROM progress_journal WHERE id=?::uuid AND owner_id=?").use {
+            it.setString(1, id)
+            it.setString(2, owner)
+            it.executeUpdate()
+        }
+    }
+
     fun saveJournal(owner: String, entry: JournalEntryDto): JournalEntryDto {
         val value = entry.copy(id = entry.id.ifBlank { UUID.randomUUID().toString() })
         source.connection.use { c ->

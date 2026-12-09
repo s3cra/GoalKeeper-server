@@ -7,7 +7,7 @@ data class GoalDto(
     val id: String,
     val title: String,
     val description: String = "",
-    val progress: GoalProgressDto = GoalProgressDto.Percent(0.0),
+    val progress: GoalProgressDto = GoalProgressDto.Numeric(current = 0.0, target = 1.0),
     val dueDateEpochMillis: Long? = null,
     val milestones: List<MilestoneDto> = emptyList(),
     val tags: List<String> = emptyList(),
@@ -21,7 +21,6 @@ data class GoalDto(
 sealed interface GoalProgressDto {
     @Serializable @kotlinx.serialization.SerialName("Numeric") data class Numeric(val current: Double, val target: Double, val unit: String = "") : GoalProgressDto
     @Serializable @kotlinx.serialization.SerialName("Text") data class Text(val value: String) : GoalProgressDto
-    @Serializable @kotlinx.serialization.SerialName("Percent") data class Percent(val value: Double) : GoalProgressDto
 }
 
 @Serializable
@@ -29,7 +28,7 @@ data class MilestoneDto(
     val id: String,
     val title: String,
     val description: String = "",
-    val progressThresholdPercent: Double? = null,
+    val progressThreshold: Double? = null,
     val isCompleted: Boolean = false,
     val order: Int = 0
 )

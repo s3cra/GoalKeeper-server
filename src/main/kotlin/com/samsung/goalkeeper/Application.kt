@@ -116,6 +116,10 @@ fun Application.module() {
                     val entry = call.receive<JournalEntryDto>()
                     call.respond(HttpStatusCode.Created, database.saveJournal(call.ownerId(), entry))
                 }
+                delete("/{id}") {
+                    database.deleteJournal(call.ownerId(), call.parameters["id"] ?: error("Missing id"))
+                    call.respond(HttpStatusCode.NoContent)
+                }
             }
         }
     }

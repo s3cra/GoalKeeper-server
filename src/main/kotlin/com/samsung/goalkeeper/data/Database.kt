@@ -76,7 +76,7 @@ class Database {
     }
 
     fun getGroups(owner: String) = source.connection.use { c ->
-        c.prepareStatement("SELECT payload::text FROM goal_groups WHERE owner_id=? ORDER BY name").use { ps ->
+        c.prepareStatement("""SELECT payload::text FROM goal_groups WHERE owner_id=? ORDER BY payload->>'name'""").use { ps ->
             ps.setString(1, owner)
             ps.executeQuery().use { rs -> buildList { while (rs.next()) add(json.decodeFromString<GoalGroupDto>(rs.getString(1))) } }
         }
